@@ -3,8 +3,10 @@ var pen = canvas.getContext("2d");
 
 
 //listeners
-document.addEventListener("keydown", up);
-document.addEventListener("keydown", down);
+document.addEventListener("keydown", upPlayer1);
+document.addEventListener("keydown", downPlayer1);
+document.addEventListener("keydown", upPlayer2);
+document.addEventListener("keydown", downPlayer2);
 
 var timer;
 
@@ -46,7 +48,7 @@ class GameObject {
     }
 
     drawRect(){
-        this.color = "black"
+        this.color = "red"
         this.pen.fillStyle = this.color;
         this.pen.fillRect(this.x, this.y, this.width, this.height);
     }
@@ -56,8 +58,10 @@ class GameObject {
 var testBar = new GameObject(canvas, pen);
 
 var player1 = new GameObject(canvas, pen);
+var player2 = new GameObject(canvas, pen);
 var ball = new GameObject(canvas, pen);
 player1.x = 20;
+player2.x = canvas.width - 30;
 ball.vx = 3;
 ball.vy = 2;
 
@@ -75,22 +79,31 @@ function animate(){
     player1.left = player1.x
     player1.bottom = player1.y + player1.height
 
+    player2.top = player2.y
+    player2.right = player2.x + player2.width
+    player2.left = player2.x
+    player2.bottom = player2.y + player2.height
+
    
 
     // testBar.drawRect();
-
+    
     player1.drawRect();
     ball.drawCircle();
+    // player2.drawRect();
     
     
-    checkBorders();
+    checkBorders1();
+    checkBorders2();
 
     ball.x += ball.vx;
     ball.y += ball.vy;
 
     //side collisions
-    if(ball.x + 30 > canvas.width){
+    if(ball.x > canvas.width){
         ball.vx = -3;
+        // ball.x = canvas.width/2;
+        // ball.y = canvas.height/2;
     } 
     else if (ball.x < canvas.width - canvas.width){
         ball.x = canvas.width/2;
@@ -103,96 +116,100 @@ function animate(){
     } else if (ball.y - 30 < canvas.height - canvas.height){
         ball.vy = 3;
     }
-    
-    //paddle collision
-    // if (ball.x == player1.right && ball.y == player1.bottom || ball.y == player1.top && ball.x <= player1.right)
-    // {
-    //     console.log("kunk")
-    //     console.log(player1.right, ball.y)
-    //     ball.vx = -0
-    //     ball.vy = -0
-    // }
 
-    // if (ball.x == player1.right && ball.y == player1.bottom || ball.x == player1.left && ball.y == player1.bottom || ball.x == player1.right && ball.y == player1.top || ball.x == player1.left && ball.y == player1.top)
-    // {
-    //     console.log("kunk")
-    //     console.log(ball.x, ball.y)
-    //     console.log(player1.right, player1.left)
-    //     console.log(player1.top, player1.bottom)
-    //     ball.vx = -0
-    //     ball.vy = -0
-    // }
-
-    
     //paddle collision
     if(ball.x <= player1.right + 5 && ball.x >= player1.left && ball.y >= player1.top && ball.y <= player1.bottom)
     {
         //first third/top part of paddle
         if(ball.y - 55 <= player1.y - player1.height / 6)
         {
-            console.log("top")
             ball.vx = +3
             ball.vy = -3
         }
         //bottom part
         if(ball.y >= player1.bottom - 55)
         {
-            console.log("bot")
             ball.vx = +3
             ball.vy = +3
         } else 
             {
-                console.log("mid")
                 ball.vx = 3
             }
         
     }
-    // console.log(ball.y, player1.bottom - 55, player1.bottom)
     
-    
-    
+    //paddle 2 collision
+    if(ball.x <= player2.right + 5 && ball.x >= player2.left && ball.y >= player2.top && ball.y <= player2.bottom)
+    {
+        //first third/top part of paddle
+        if(ball.y - 55 <= player2.y - player2.height / 6)
+        {
+            console.log("top")
+            ball.vx = -3
+            ball.vy = +3
+        }
+        //bottom part
+        if(ball.y >= player2.bottom - 55)
+        {
+            console.log("bot")
+            ball.vx = -3
+            ball.vy = -3
+        } else 
+            {
+                console.log("mid")
+                ball.vx = -3
+            }
+    }
+}
     
     
 
-    // if (ball.x <= testBar.right && ball.y == testBar.bottom || ball.y == testBar.top && ball.x <= testBar.right)
-    // {
-    //     console.log("kunk")
-    //     console.log(testBar.right, ball.y)
-    //     ball.vx = 0
-    //     ball.vy = 0
-    // }
-    // console.log(testBar.right, testBar.top, testBar.bottom)
-    // console.log(ball.x, ball.y)
-    
-}
 
 //out of bounds boxes
-function checkBorders(){
-    if(player1.y + 101 >= canvas.height){
-        // player1.lastPosY = player1.y;
-        player1.y = canvas.height - 101;
+function checkBorders1(){
+    if(player1.y + 151 >= canvas.height){
+        player1.y = canvas.height - 151;
         // console.log(player1.lastPosY);
     } else if (player1.y - 1 < canvas.height - canvas.height){
-        // player1.lastPosY = player1.y;
         player1.y = canvas.height - canvas.height;
         // console.log("b");
     }
 }
 
-function up(w){
+function checkBorders2(){
+    if(player2.y + 151 >= canvas.height){
+        player2.y = canvas.height - 151;
+        // console.log(player1.lastPosY);
+    } else if (player2.y - 1 < canvas.height - canvas.height){
+        player2.y = canvas.height - canvas.height;
+        // console.log("b");
+    }
+}
+
+function upPlayer1(w){
     if(w.keyCode == 87)
 	{
 		player1.y -= player1.vy
-        // console.log(player1.top, player1.right)
-        // console.log(player1.bottom, player1.left)
 	} 
 }
 
-function down(s){
+function upPlayer2(ArrowUp){
+    if(ArrowUp.keyCode == 38)
+	{
+		player2.y -= player2.vy
+	} 
+}
+
+function downPlayer1(s){
     if(s.keyCode == 83)
 	{
 		player1.y += player1.vy
 	}
 }
 
-
+function downPlayer2(ArrowDown){
+    if(ArrowDown.keyCode == 40)
+	{
+		player2.y += player1.vy
+	}
+}
