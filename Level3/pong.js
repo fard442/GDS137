@@ -83,12 +83,21 @@ function animate(){
     player2.left = player2.x
     player2.bottom = player2.y + player2.height
 
+    //yellow divider
+    pen.save();
+    pen.strokeStyle = "yellow";
+    pen.beginPath();
+    pen.moveTo(380, 0);
+    pen.lineTo(380, canvas.height);
+    pen.closePath();
+    pen.lineWidth = 5;
+    pen.stroke();
+    pen.restore();
+
     pen.fillStyle = "black";
     pen.font = "20px arial";
     pen.fillText(`Player 1 | Player 2`, 300, 25)
     pen.fillText(`${p1Wins} - ${p2Wins}`, 360, 50)
-
-
     
     player1.drawRect();
     ball.drawCircle();
