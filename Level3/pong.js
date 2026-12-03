@@ -8,6 +8,9 @@ document.addEventListener("keydown", downPlayer1);
 document.addEventListener("keydown", upPlayer2);
 document.addEventListener("keydown", downPlayer2);
 
+var p1Wins = 0;
+var p2Wins = 0;
+
 var timer;
 
 var interval = 1000/60;
@@ -70,10 +73,6 @@ testBar.x = 60
 function animate(){
     pen.clearRect(0, 0, canvas.width, canvas.height);
 
-    //test
-    // testBar.top = testBar.y
-    // testBar.right = testBar.x + testBar.width / 2
-    // testBar.bottom = testBar.y + testBar.height
     player1.top = player1.y
     player1.right = player1.x + player1.width
     player1.left = player1.x
@@ -84,9 +83,12 @@ function animate(){
     player2.left = player2.x
     player2.bottom = player2.y + player2.height
 
-   
+    pen.fillStyle = "black";
+    pen.font = "20px arial";
+    pen.fillText(`Player 1 | Player 2`, 300, 25)
+    pen.fillText(`${p1Wins} - ${p2Wins}`, 360, 50)
 
-    // testBar.drawRect();
+
     
     player1.drawRect();
     ball.drawCircle();
@@ -103,10 +105,12 @@ function animate(){
     if(ball.x > canvas.width){
         ball.x = canvas.width/2;
         ball.y = canvas.height/2;
+        p1Wins += 1;
     } 
     else if (ball.x < canvas.width - canvas.width){
         ball.x = canvas.width/2;
         ball.y = canvas.height/2;
+        p2Wins += 1;
     }
 
     //top and bottom collision
