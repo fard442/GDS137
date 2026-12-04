@@ -1,6 +1,7 @@
 var canvas = document.getElementById("myCanvas");
 var pen = canvas.getContext("2d");
 
+var img = document.getElementById("ric");
 
 //listeners
 document.addEventListener("keydown", upPlayer1);
@@ -20,6 +21,7 @@ class GameObject {
     constructor(canvas, pen){
         this.canvas = canvas;
         this.pen = pen;
+        this.img = ric;
 
         this.x = canvas.width/4;
         this.y = canvas.height/3;
@@ -56,6 +58,9 @@ class GameObject {
         this.pen.fillRect(this.x, this.y, this.width, this.height);
     }
     
+    drawBall(){
+        pen.drawImage(this.img, this.x - 30, this.y - 30, this.width, this.height);
+    }
 }
 
 var testBar = new GameObject(canvas, pen);
@@ -67,6 +72,8 @@ player1.x = 20;
 player2.x = canvas.width - 30;
 ball.vx = 3;
 ball.vy = 2;
+ball.height = 50;
+ball.width = 50;
 
 testBar.x = 60
 
@@ -94,19 +101,26 @@ function animate(){
     pen.stroke();
     pen.restore();
 
+    //text hud for score
     pen.fillStyle = "black";
     pen.font = "20px arial";
     pen.fillText(`Player 1 | Player 2`, 300, 25)
     pen.fillText(`${p1Wins} - ${p2Wins}`, 360, 50)
     
+    //game objects
     player1.drawRect();
-    ball.drawCircle();
+
+    // ball.drawCircle();
+    ball.drawBall();
+
     player2.drawRect();
     
-    
+    //boundaries of screen
     checkBorders1();
     checkBorders2();
 
+    //esoteric code that needs to be here
+    //and program will not work if missing
     ball.x += ball.vx;
     ball.y += ball.vy;
 
