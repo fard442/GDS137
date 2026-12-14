@@ -38,6 +38,7 @@ class GameObject {
         this.vy = 30;
         this.friction = 0;
         this.gravity = 0;
+        this.force = 0;
 
         this.counter = 0;
     }
@@ -59,15 +60,15 @@ class GameObject {
 }
 
 var player1 = new GameObject(canvas, pen);
-// var player2 = new GameObject(canvas, pen);
+// var test = new GameObject(canvas, pen);
 var ball = new GameObject(canvas, pen);
 player1.x = canvas.width/2;
 player1.y = canvas.height - 50;
 ball.x = canvas.width/2
 ball.y = canvas.height/2
-// player2.x = canvas.width - 30;
-ball.vx = 0;
-ball.vy = 1;
+ball.vx = 3;
+ball.vy = 3;
+ball.force = 3
 
 function animate(){
     pen.clearRect(0, 0, canvas.width, canvas.height);
@@ -104,7 +105,9 @@ function animate(){
 
     ball.drawCircle();
 
-    // player2.drawRect();
+    // test.drawCircle();
+    // test.x = player1.x
+    // test.y = player1.y
     
     //boundaries of screen for paddle
     checkBorders1();
@@ -128,34 +131,33 @@ function animate(){
     //top and bottom collision
     if(ball.y + 30 > canvas.height){
         ball.vy = ball.vy * -1;
+        p1Wins = 0;
     } 
     if (ball.y - 30 < canvas.height - canvas.height){
         ball.vy = ball.vy * -1;
-        p1Wins = 0;
     }
 
     //paddle collision
-    if(ball.x <= player1.right && ball.x >= player1.left && ball.y >= player1.top - 15 && ball.y <= player1.bottom)
+    if(ball.x <= player1.right + 5 && ball.x >= player1.left && ball.y >= player1.top && ball.y <= player1.bottom)
     {
-        //first third/top part of paddle
-        if(ball.y <= player1.y && ball.y >= player.y)
+        //left parts
+        if(ball.x <= player1.left + player1.width/3)
         {
-            ball.vx = ball.vx * -1;
+            ball.vx = ball.force * -5;
             ball.vy = ball.vy * -1;
-            console.log("what")
         }
-        //bottom part
-        // if(ball.y >= player1.bottom - 55)
-        // {
-        //     ball.vx = ball.vx * -1.5;
-        //     ball.vy = ball.vy * -1.5;
-        //     console.log("are")
-        // } else 
-        //     {
-        //         ball.vx = 0;
-        //         ball.vy = 0;
-        //         console.log("you")
-        //     }
+        //right parts
+        else if(ball.x >= player1.right - player1.width/3)
+        {
+            ball.vx = -ball.force * -5;
+            ball.vy = ball.vy * -1;
+        } 
+        //middle
+        else 
+        {
+            ball.vx = ball.force;
+            ball.vy = ball.vy * -1;
+        }
         p1Wins += 1;
     }
     
