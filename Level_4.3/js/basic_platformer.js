@@ -95,11 +95,11 @@ function animate()
 	
 	
 
-	while(platform1.hitTestPoint(player.top().y) && player.vy <=0)
-	{
-		player.y++;
-		player.vy = 0;
-	}
+	// while(platform1.hitTestPoint(player.top().y) && player.vy <=0)
+	// {
+	// 	player.y++;
+	// 	player.vy = 0;
+	// }
 	while(platform1.hitTestPoint(player.bottom()) && player.vy >=0)
 	{
 		player.y--;
