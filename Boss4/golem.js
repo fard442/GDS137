@@ -10,7 +10,7 @@ var interval = 1000/60;
 var shotInterval = 1000/10;
 
 timer = setInterval(animate, interval);
-shotTimer = setInterval(shoot, shotInterval);
+// shotTimer = setInterval(shoot, shotInterval);
 
 class GameObject {
     constructor(canvas, pen){
@@ -89,9 +89,16 @@ class GameObject {
 var player = new GameObject(canvas, pen);
 var enemy = new GameObject(canvas, pen);
 var projectile = new GameObject(canvas, pen);
+var bulletIndex = [];
+var numberOfProjectiles = 100000;
+
+for (var i=0; i < numberOfProjectiles; i++){
+    bulletIndex[i] = new GameObject(canvas, pen);
+    
+}
+
 player.x = canvas.width/2;
 enemy.x = 200
-
 
 function animate(){
     pen.clearRect(0, 0, canvas.width, canvas.height);
@@ -260,9 +267,17 @@ function animate(){
     // }
 }
     
+    numberX = bulletIndex.length
+    for (var i=0; i<bulletIndex.length; i++){
+        // bulletIndex[i].drawProjectile();
+        // console.log("index")
+        shoot();
+    }
+    
  function shoot()
     {
-        projectile.drawProjectile();
+        bulletIndex[i].drawProjectile();
+        
         enemy.lastPosX = enemy.x;
         enemy.lastPosY = enemy.y;
         if (projectile.x < enemy.lastPosX)
