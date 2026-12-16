@@ -4,9 +4,13 @@ var pen = canvas.getContext("2d");
 var eliminations = 0;
 
 var timer;
+var shotTimer;
 
 var interval = 1000/60;
+var shotInterval = 1000/10;
+
 timer = setInterval(animate, interval);
+shotTimer = setInterval(shoot, shotInterval);
 
 class GameObject {
     constructor(canvas, pen){
@@ -126,45 +130,36 @@ function animate(){
     }
 
     //player attacking
-    // function checkShot()
+    player.lastPosX = player.x;
+    player.lastPosY = player.y;
+    projectile.x = player.lastPosX;
+    projectile.y = player.lastPosY;
+    // function shoot()
     // {
-    //     if (projectile.isFired == false)
+    //     projectile.drawProjectile();
+    //     enemy.lastPosX = enemy.x;
+    //     enemy.lastPosY = enemy.y;
+    //     if (projectile.x < enemy.lastPosX)
     //     {
-    //         projectile.drawProjectile();
-    //         projectile.isFired = true;
+    //         projectile.x += projectile.vx;
+    //     }
+    //     else if (projectile.x > enemy.lastPosX){
+    //         projectile.x -= projectile.vx;
+    //     }
+    //     if (projectile.y < enemy.lastPosY)
+    //     {
+    //         projectile.y += projectile.vy;
+    //     }
+    //     else if (projectile.y > enemy.lastPosY)
+    //     {
+    //         projectile.y -= projectile.vy;
     //     }
     // }
-    function shoot()
-    {
-        player.lastPosX = player.x;
-        player.lastPosY = player.y;
-        projectile.x = player.lastPosX;
-        projectile.y = player.lastPosY;
-        projectile.drawProjectile();
-        enemy.lastPosX = enemy.x;
-        enemy.lastPosY = enemy.y;
-        if (projectile.x < enemy.lastPosX)
-        {
-            projectile.x += projectile.vx;
-        }
-        else if (projectile.x > enemy.lastPosX){
-            projectile.x -= projectile.vx;
-        }
-        if (projectile.y < enemy.lastPosY)
-        {
-            projectile.y += projectile.vy;
-        }
-        else if (projectile.y > enemy.lastPosY)
-        {
-            projectile.y -= projectile.vy;
-        }
-        projectile.isFired = true
-    }
 
-    if(enemy.aggro == true && projectile.isFired == false)
-    {
-        shoot();
-    }
+    // if(enemy.aggro == true && projectile.isFired == false)
+    // {
+    //     shoot();
+    // }
 
     //text hud for score
     // pen.fillStyle = "black";
@@ -175,6 +170,7 @@ function animate(){
     //game objects
     player.drawPlayer();
     enemy.drawEnemy();
+    // projectile.drawProjectile();
     
 
     
@@ -264,7 +260,27 @@ function animate(){
     // }
 }
     
-    
+ function shoot()
+    {
+        projectile.drawProjectile();
+        enemy.lastPosX = enemy.x;
+        enemy.lastPosY = enemy.y;
+        if (projectile.x < enemy.lastPosX)
+        {
+            projectile.x += projectile.vx;
+        }
+        else if (projectile.x > enemy.lastPosX){
+            projectile.x -= projectile.vx;
+        }
+        if (projectile.y < enemy.lastPosY)
+        {
+            projectile.y += projectile.vy;
+        }
+        else if (projectile.y > enemy.lastPosY)
+        {
+            projectile.y -= projectile.vy;
+        }
+    }   
 
 
 //out of bounds boxes
