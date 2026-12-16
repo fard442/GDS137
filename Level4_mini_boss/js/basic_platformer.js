@@ -20,20 +20,20 @@ var player;
 	
 	platform1 = new GameObject();
 		platform1.width = 200;
-		platform1.x = 200;
-		platform1.y = 100;
+		platform1.x = 350;
+		platform1.y = 550;
 		platform1.color = "#66ff33";
 
 	platform2 = new GameObject();
 		platform2.width = 200;
-		platform2.x = platform0.width/2;
-		platform2.y = canvas.height - platform0.height/2;
+		platform2.x = 650;
+		platform2.y = 350;
 		platform2.color = "#66ff33";
 
 	platform3 = new GameObject();
 		platform3.width = 200;
-		platform3.x = platform0.width/2;
-		platform3.y = canvas.height - platform0.height/2;
+		platform3.x = 900;
+		platform3.y = 250;
 		platform3.color = "#66ff33";
 
 
@@ -44,6 +44,8 @@ var player;
 	var fY = .97;
 	
 	var gravity = 1;
+
+	var getTreasure = false;
 
 	interval = 1000/60;
 	timer = setInterval(animate, interval);
@@ -110,11 +112,83 @@ function animate()
 	if(player.hitTestObject(goal))
 	{
 		goal.y = 10000;
+		getTreasure = true;
+	}
+	if(getTreasure == true)
+	{
 		context.textAlign = "center";
-		context.drawText("You Win!!!", canvas.width/2, canvas.height/2);
+		context.font = "20px arial"
+		context.fillText("You Win!!!", canvas.width/2, canvas.height/2);
+		player.ax = 0;
 	}
 	
-	
+
+
+	while(platform1.hitTestPoint(player.bottom()) && player.vy >=0)
+	{
+		player.y--;
+		player.vy = 0;
+		player.canJump = true;
+	}
+	while(platform1.hitTestPoint(player.left()) && player.vx <=0)
+	{
+		player.x++;
+		player.vx = 0;
+	}
+	while(platform1.hitTestPoint(player.right()) && player.vx >=0)
+	{
+		player.x--;
+		player.vx = 0;
+	}
+	while(platform1.hitTestPoint(player.top()) && player.vy <=0)
+	{
+		player.y++;
+		player.vy = 0;
+	}
+
+	while(platform2.hitTestPoint(player.bottom()) && player.vy >=0)
+	{
+		player.y--;
+		player.vy = 0;
+		player.canJump = true;
+	}
+	while(platform2.hitTestPoint(player.left()) && player.vx <=0)
+	{
+		player.x++;
+		player.vx = 0;
+	}
+	while(platform2.hitTestPoint(player.right()) && player.vx >=0)
+	{
+		player.x--;
+		player.vx = 0;
+	}
+	while(platform2.hitTestPoint(player.top()) && player.vy <=0)
+	{
+		player.y++;
+		player.vy = 0;
+	}
+
+	while(platform3.hitTestPoint(player.bottom()) && player.vy >=0)
+	{
+		player.y--;
+		player.vy = 0;
+		player.canJump = true;
+	}
+	while(platform3.hitTestPoint(player.left()) && player.vx <=0)
+	{
+		player.x++;
+		player.vx = 0;
+	}
+	while(platform3.hitTestPoint(player.right()) && player.vx >=0)
+	{
+		player.x--;
+		player.vx = 0;
+	}
+	while(platform3.hitTestPoint(player.top()) && player.vy <=0)
+	{
+		player.y++;
+		player.vy = 0;
+	}
 
 
 
@@ -128,6 +202,8 @@ function animate()
 
 	platform0.drawRect();
 	platform1.drawRect();
+	platform2.drawRect();
+	platform3.drawRect();
 
 	//Show hit points
 	player.drawRect();
