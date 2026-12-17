@@ -4,6 +4,7 @@ var pen = canvas.getContext("2d");
 var eliminations = 0;
 
 var timer;
+var timeCount = 0;
 var shotTimer;
 
 var interval = 1000/60;
@@ -90,7 +91,7 @@ var player = new GameObject(canvas, pen);
 var enemy = new GameObject(canvas, pen);
 var projectile = new GameObject(canvas, pen);
 var bulletIndex = [];
-var numberOfProjectiles = 100000;
+var numberOfProjectiles = 5;
 
 for (var i=0; i < numberOfProjectiles; i++){
     bulletIndex[i] = new GameObject(canvas, pen);
@@ -100,16 +101,44 @@ for (var i=0; i < numberOfProjectiles; i++){
 player.x = canvas.width/2;
 enemy.x = 200
 
+projectile.x = player.x;
+projectile.y = player.y;
 function animate(){
     pen.clearRect(0, 0, canvas.width, canvas.height);
     
 //  <essential mechanics>
 
     //hitbox
-    player.top = player.y
-    player.right = player.x + player.width
-    player.left = player.x
-    player.bottom = player.y + player.height
+    player.top = player.y - 5
+    player.right = player.x + 5
+    player.left = player.x - 5
+    player.bottom = player.y + 5
+
+    enemy.top = enemy.y
+    enemy.right = enemy.x + enemy.width
+    enemy.left = enemy.x
+    enemy.bottom = enemy.y + enemy.height
+
+    //paddle collision
+    if(enemy.x <= player.right && enemy.x >= player.left && enemy.y >= player.top && enemy.y <= player.bottom)
+    {
+        //first third/top part of paddle
+        // if(ball.y - 55 <= player1.y - player1.height / 6)
+        // {
+        //     ball.vx = +3
+        //     ball.vy = -3
+        // }
+        //bottom part
+        // if(ball.y >= player1.bottom - 55)
+        // {
+        //     ball.vx = +3
+        //     ball.vy = +3
+        // } else 
+        //     {
+        //         ball.vx = 3
+        //     }
+        console.log("die")
+    }
 
     //enemy pathfinding
     function seek()
@@ -134,13 +163,14 @@ function animate(){
     if(enemy.aggro == true)
     {
         seek();
+        shoot();
     }
 
     //player attacking
     player.lastPosX = player.x;
     player.lastPosY = player.y;
-    projectile.x = player.lastPosX;
-    projectile.y = player.lastPosY;
+    // projectile.x = player.lastPosX;
+    // projectile.y = player.lastPosY;
     // function shoot()
     // {
     //     projectile.drawProjectile();
@@ -169,15 +199,16 @@ function animate(){
     // }
 
     //text hud for score
-    // pen.fillStyle = "black";
-    // pen.font = "20px arial";
-    // pen.fillText(`Player 1 | Player 2`, 300, 25)
-    // pen.fillText(`${p1Wins} - ${p2Wins}`, 360, 50)
+    pen.fillStyle = "black";
+    pen.font = "20px arial";
+    timeCount++;
+    pen.fillText(`Time: ${timeCount/100}`, 25, 25);
+    // pen.fillText(`Eliminations: ${}`, 360, 25);
     
     //game objects
     player.drawPlayer();
     enemy.drawEnemy();
-    // projectile.drawProjectile();
+    projectile.drawProjectile();
     
 
     
@@ -199,8 +230,7 @@ function animate(){
 	}
 
     //boundaries of screen
-    // checkBorders1();
-    // checkBorders2();
+    checkBorders();
 
 
     //side collisions
@@ -222,49 +252,7 @@ function animate(){
     //     ball.vy = 3;
     // }
 
-    //paddle collision
-    // if(ball.x <= player1.right + 5 && ball.x >= player1.left && ball.y >= player1.top && ball.y <= player1.bottom)
-    // {
-    //     //first third/top part of paddle
-    //     if(ball.y - 55 <= player1.y - player1.height / 6)
-    //     {
-    //         ball.vx = +3
-    //         ball.vy = -3
-    //     }
-    //     //bottom part
-    //     if(ball.y >= player1.bottom - 55)
-    //     {
-    //         ball.vx = +3
-    //         ball.vy = +3
-    //     } else 
-    //         {
-    //             ball.vx = 3
-    //         }
-        
-    // }
-    
-    //paddle 2 collision
-    // if(ball.x <= player2.right + 5 && ball.x >= player2.left && ball.y >= player2.top && ball.y <= player2.bottom)
-    // {
-    //     //first third/top part of paddle
-    //     if(ball.y - 55 <= player2.y - player2.height / 6)
-    //     {
-    //         console.log("top")
-    //         ball.vx = -3
-    //         ball.vy = +3
-    //     }
-    //     //bottom part
-    //     if(ball.y >= player2.bottom - 55)
-    //     {
-    //         console.log("bot")
-    //         ball.vx = -3
-    //         ball.vy = -3
-    //     } else 
-    //         {
-    //             console.log("mid")
-    //             ball.vx = -3
-    //         }
-    // }
+
 }
     
     numberX = bulletIndex.length
@@ -274,10 +262,13 @@ function animate(){
         shoot();
     }
     
+
  function shoot()
     {
-        bulletIndex[i].drawProjectile();
-        
+        // bulletIndex[i].drawProjectile();
+        // console.log("tap");
+
+        // projectile.drawProjectile();
         enemy.lastPosX = enemy.x;
         enemy.lastPosY = enemy.y;
         if (projectile.x < enemy.lastPosX)
@@ -299,12 +290,17 @@ function animate(){
 
 
 //out of bounds boxes
-// function checkBorders1(){
-//     if(player1.y + 151 >= canvas.height){
-//         player1.y = canvas.height - 151;
-//         // console.log(player1.lastPosY);
-//     } else if (player1.y - 1 < canvas.height - canvas.height){
-//         player1.y = canvas.height - canvas.height;
-//         // console.log("b");
-//     }
-// }
+function checkBorders(){
+    if(player.y - 20 >= canvas.height){
+        player.y = canvas.height - canvas.height;;
+    } else if (player.y + 20 < canvas.height - canvas.height){
+        player.y = canvas.height;
+        // console.log("b");
+    }
+      else if (player.x - 20 >= canvas.width){
+        player.x = canvas.width - canvas.width;
+    }
+      else if (player.x + 20 < canvas.height - canvas.height){
+        player.x = canvas.width;
+    }
+}
