@@ -385,6 +385,7 @@ function animate(){
         else if (!(projectile.x <= canvas.width && projectile.x >= canvas.width/canvas.width && projectile.y <= canvas.height && projectile.y >= canvas.height/canvas.height))
             {
                 console.log("log")
+                bulletIndex.pop()
                 
             } 
     } 
