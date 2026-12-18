@@ -8,10 +8,16 @@ var timeCount = 0;
 var shotTimer;
 
 var interval = 1000/60;
-var shotInterval = 1000/10;
+var shotInterval = 1000/60;
 
 timer = setInterval(animate, interval);
-// shotTimer = setInterval(shoot, shotInterval);
+shotTimer = setInterval(shoot, shotInterval);
+
+
+var ifGoLeft = true;
+var ifGoRight = true;
+var ifGoUp = true;
+var ifGoDown = true;
 
 class GameObject {
     constructor(canvas, pen){
@@ -64,6 +70,10 @@ class GameObject {
         this.pen.fill();
         this.pen.closePath();
         this.hitPoints = 100;
+        this.top = player.y - 5
+        this.right = player.x + 5
+        this.left = player.x - 5
+        this.bottom = player.y + 5
     }
 
     drawEnemy(){
@@ -74,6 +84,10 @@ class GameObject {
         this.vx = 0.2;
         this.vy = 0.2;
         this.aggro = true;
+        this.top = enemy.y
+        this.right = enemy.x + enemy.width
+        this.left = enemy.x
+        this.bottom = enemy.y + enemy.height
     }
 
     drawProjectile(){
@@ -84,6 +98,8 @@ class GameObject {
         this.pen.fill();
         this.pen.closePath();
         this.hitPoints = 1;
+        // this.vx = 1;
+        // this.vy = 1;
     }
 }
 
@@ -95,11 +111,11 @@ var numberOfProjectiles = 5;
 
 for (var i=0; i < numberOfProjectiles; i++){
     bulletIndex[i] = new GameObject(canvas, pen);
-    
 }
 
 player.x = canvas.width/2;
-enemy.x = 200
+enemy.x = 500
+enemy.y = 300
 
 projectile.x = player.x;
 projectile.y = player.y;
@@ -107,18 +123,7 @@ function animate(){
     pen.clearRect(0, 0, canvas.width, canvas.height);
     
 //  <essential mechanics>
-
-    //hitbox
-    player.top = player.y - 5
-    player.right = player.x + 5
-    player.left = player.x - 5
-    player.bottom = player.y + 5
-
-    enemy.top = enemy.y
-    enemy.right = enemy.x + enemy.width
-    enemy.left = enemy.x
-    enemy.bottom = enemy.y + enemy.height
-
+    
     //paddle collision
     if(enemy.x <= player.right && enemy.x >= player.left && enemy.y >= player.top && enemy.y <= player.bottom)
     {
@@ -163,12 +168,11 @@ function animate(){
     if(enemy.aggro == true)
     {
         seek();
-        shoot();
     }
 
     //player attacking
-    player.lastPosX = player.x;
-    player.lastPosY = player.y;
+    // player.lastPosX = player.x;
+    // player.lastPosY = player.y;
     // projectile.x = player.lastPosX;
     // projectile.y = player.lastPosY;
     // function shoot()
@@ -257,8 +261,15 @@ function animate(){
     
     numberX = bulletIndex.length
     for (var i=0; i<bulletIndex.length; i++){
+        
         // bulletIndex[i].drawProjectile();
         // console.log("index")
+        enemy.lastPosX = enemy.x;
+        enemy.lastPosY = enemy.y;
+
+        player.lastPosX = player.x;
+        player.lastPosY = player.y;
+
         shoot();
     }
     
@@ -269,25 +280,131 @@ function animate(){
         // console.log("tap");
 
         // projectile.drawProjectile();
-        enemy.lastPosX = enemy.x;
-        enemy.lastPosY = enemy.y;
-        if (projectile.x < enemy.lastPosX)
+        
+        // enemy.lastPosX = enemy.x;
+        // enemy.lastPosY = enemy.y;
+        if (projectile.x <= canvas.width && projectile.x >= canvas.width/canvas.width && projectile.y <= canvas.height && projectile.y >= canvas.height/canvas.height)
         {
-            projectile.x += projectile.vx;
-        }
-        else if (projectile.x > enemy.lastPosX){
-            projectile.x -= projectile.vx;
-        }
-        if (projectile.y < enemy.lastPosY)
-        {
-            projectile.y += projectile.vy;
-        }
-        else if (projectile.y > enemy.lastPosY)
-        {
-            projectile.y -= projectile.vy;
-        }
-    }   
+            if (!(projectile.x <= enemy.right && projectile.x >= enemy.left && projectile.y >= enemy.top && projectile.y <= enemy.bottom))
+            {
+                if (projectile.x < enemy.lastPosX)
+                {
+                    ifGoRight = true;
+                    ifGoLeft = false;
+                }
+                if (projectile.x > enemy.lastPosX){
+                    ifGoLeft = true;
+                    ifGoRight = false;
+                }
+                if (projectile.y < enemy.lastPosY)
+                {
+                    ifGoDown = true;
+                    ifGoUp = false;
+                }
+                if (projectile.y > enemy.lastPosY)
+                {
+                    ifGoUp = true;
+                    ifGoDown = false;
+                }
 
+                
+                if (ifGoLeft == true){
+                    goLeft();
+                } 
+                if (ifGoRight == true){
+                    goRight();
+                } 
+                if (ifGoUp == true){
+                    goUp();
+                } 
+                if (ifGoDown == true){
+                    goDown();
+                } 
+                
+                // if (projectile.x <= enemy.right && projectile.x >= enemy.left && projectile.y >= enemy.top && projectile.y <= enemy.bottom)
+                //     {
+
+                //     console.log("kill both proj and enemy")
+                //     }
+                // else 
+                // {
+                    // console.log(projectile.y, enemy.lastPosY)
+                if (projectile.y == enemy.lastPosY && projectile.x == enemy.lastPosX)
+                {
+                    // projectile.x += projectile.vx;
+                    // console.log("you are not");
+                    if (enemy.lastPosX < canvas.width/2)
+                    {
+                        // console.log("joa")
+                        enemy.lastPosX = enemy.lastPosX * -2;
+                    }
+                    else if (enemy.lastPosX > canvas.width/2)
+                    {
+                        // console.log("combom")
+                        enemy.lastPosX = enemy.lastPosX * 2;
+
+                    }
+                    if (enemy.lastPosY < canvas.height/2)
+                    {
+                        // console.log("thad")
+                        enemy.lastPosY = enemy.lastPosY * -2;
+
+                    }
+                    else if (enemy.lastPosY > canvas.height/2)
+                    {
+                        // console.log("niche")
+                        enemy.lastPosY = enemy.lastPosY * 2;
+                    }
+                    // else
+                    // {
+                    //     // console.log("dire");
+                    // }
+                }
+                    // if (projectile.x == enemy.lastPosX){
+                    //     projectile.x -= projectile.vx;
+                    //     console.log("you are not")
+                    // }
+                    // if (projectile.y == enemy.lastPosY)
+                    // {
+                    //     projectile.y += projectile.vy;
+                    //     console.log("you are not")
+                    // }
+                    // if (projectile.y == enemy.lastPosY)
+                    // {
+                    //     projectile.y -= projectile.vy;
+                    //     console.log("you are not")
+                    // }
+                    // console.log("you are not")
+                // }
+            }
+            else
+            {
+                console.log("is kil")
+            }
+        } 
+        else if (!(projectile.x <= canvas.width && projectile.x >= canvas.width/canvas.width && projectile.y <= canvas.height && projectile.y >= canvas.height/canvas.height))
+            {
+                console.log("log")
+                
+            } 
+    } 
+
+function goLeft()
+{
+    projectile.x += -projectile.vx;
+}
+function goRight()
+{
+    projectile.x += projectile.vx;
+}
+function goUp()
+{
+    projectile.y += -projectile.vy;
+}
+function goDown()
+{
+    projectile.y += projectile.vy;
+}
 
 //out of bounds boxes
 function checkBorders(){
@@ -304,3 +421,4 @@ function checkBorders(){
         player.x = canvas.width;
     }
 }
+
